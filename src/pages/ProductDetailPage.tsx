@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, CreditCard, Minus, Plus, ShieldCheck, ShoppingBag, Truck, Wallet } from 'lucide-react';
+import { ArrowLeft, Check, CreditCard, Minus, Plus, ShieldCheck, ShoppingBag, Truck, Wallet, ArrowRight } from 'lucide-react';
 import { BUSINESS_INFO, formatNaira } from '../types/store';
 import { useCatalog } from '../context/CatalogContext';
 import { useCart } from '../context/CartContext';
@@ -42,7 +42,7 @@ export function ProductDetailPage() {
 
   const handleBuyNow = () => {
     addItem(product, quantity);
-    navigate('/checkout?mode=buy_now');
+    navigate('/checkout');
   };
 
   const handleCredably = () => {
@@ -139,28 +139,27 @@ export function ProductDetailPage() {
 
             {/* All Three Purchase Pathways */}
             <div className="space-y-3 pt-2">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   disabled={product.stock <= 0}
                   onClick={handleAddToCart}
-                  className="px-5 py-3 rounded-lg bg-[#111113] text-white text-sm font-semibold hover:bg-zinc-800 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                  className="px-3 py-3 rounded-xl bg-[#111113] text-white text-xs sm:text-sm font-bold hover:bg-zinc-800 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
                 >
                   {addedFeedback ? <Check className="w-4 h-4 text-[#D4AF37]" /> : <ShoppingBag className="w-4 h-4" />}
-                  {addedFeedback ? 'Added to Cart' : 'Add to Cart'}
+                  {addedFeedback ? 'Added' : 'Add to Cart'}
                 </button>
-
                 <button
                   type="button"
                   disabled={product.stock <= 0}
                   onClick={handleBuyNow}
-                  className="px-5 py-3 rounded-lg bg-[#D4AF37] text-[#0B0B0D] text-sm font-semibold hover:bg-[#E5C354] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                  className="px-3 py-3 rounded-xl bg-[#D4AF37] text-[#0B0B0D] text-xs sm:text-sm font-bold hover:bg-[#E5C354] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
                 >
-                  Buy Now (Bank Transfer)
+                  Checkout <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {product.saveToBuyEligible && (
                   <button
                     type="button"
@@ -185,6 +184,9 @@ export function ProductDetailPage() {
                   </button>
                 )}
               </div>
+              <Link to="/shop" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:border-[#D4AF37] hover:bg-[#FFF9E8] transition-colors">
+                Continue shopping and add more products <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
             {/* Technical Highlights */}
