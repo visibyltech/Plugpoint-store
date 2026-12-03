@@ -52,6 +52,7 @@ export function HomePage() {
     <main className="bg-[#F8F8F6] text-[#171717]">
       <section className="relative isolate overflow-hidden bg-[#101012] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_45%,rgba(212,175,55,0.17),transparent_42%),linear-gradient(115deg,#101012_0%,#171719_58%,#24221a_100%)]" />
+        {currentSlide && <div className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[55%] sm:hidden"><img src={currentSlide.imageUrl} alt="" className="h-full w-full object-contain opacity-35" /><div className="absolute inset-0 bg-gradient-to-r from-[#101012] via-[#101012]/70 to-transparent" /></div>}
         <div className="mx-auto grid min-h-[390px] max-w-7xl grid-cols-1 items-center gap-4 px-5 py-8 sm:min-h-[420px] sm:grid-cols-[1.05fr_0.95fr] sm:px-8 sm:py-10 lg:px-10">
           <div className="relative z-10 max-w-xl">
             <div className="mb-5 flex items-center gap-3">
