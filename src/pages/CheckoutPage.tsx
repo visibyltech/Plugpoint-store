@@ -148,7 +148,7 @@ export function CheckoutPage() {
       setCredablyVerifyResult(
         data.status
           ? `Financing status for your application: ${data.status}`
-          : data.message || 'Checked Credably transaction status.'
+          : data.message || 'Your financing application status has been checked.'
       );
     });
   }, [credablyCallbackRef, credablyCallbackOrderId, user, getIdToken]);
@@ -441,7 +441,7 @@ export function CheckoutPage() {
           statusMessage: msg.slice(0, 320),
           updatedAt: serverTimestamp(),
         });
-        setCredablyError(msg);
+        setCredablyError('Buy Now, Pay Later is temporarily unavailable. Please choose another payment option or contact the store.');
         return;
       }
 
@@ -643,7 +643,7 @@ export function CheckoutPage() {
                     <span className="text-[11px] font-semibold text-[#D4AF37]">Priority</span>
                   </div>
                   <div className="font-display text-xs sm:text-sm font-bold leading-tight">Save to Buy</div>
-                  <div className={`text-xs mt-0.5 ${mode === 'save_to_buy' ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] leading-tight mt-1 ${mode === 'save_to_buy' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                     Daily · Weekly · Monthly
                   </div>
                 </button>
@@ -660,11 +660,11 @@ export function CheckoutPage() {
                       : 'bg-white text-[#111113] border-zinc-200 hover:border-zinc-400'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between gap-1 mb-1">
                     <CreditCard className={`w-4 h-4 ${mode === 'credably' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
                     <span className="text-[9px] font-semibold text-[#D4AF37]">BNPL</span>
                   </div>
-                  <div className="font-display text-sm font-bold">Credably BNPL</div>
+                  <div className="font-display text-xs sm:text-sm font-bold leading-tight">Buy Now, Pay Later</div>
                   <div className={`text-xs mt-0.5 ${mode === 'credably' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                     Flexible monthly payments
                   </div>
@@ -998,6 +998,11 @@ export function CheckoutPage() {
                     </div>
                   </div>
 
+                  {integrations?.credablyConfigured === false && (
+                    <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                      Buy Now, Pay Later is temporarily unavailable. Please choose another payment option.
+                    </p>
+                  )}
                   {credablyError && (
                     <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1014,7 +1019,7 @@ export function CheckoutPage() {
 
                   <button
                     type="submit"
-                    disabled={submitting || items.length === 0}
+                    disabled={submitting || items.length === 0 || integrations?.credablyConfigured === false}
                     className="w-full py-3.5 rounded-lg bg-[#111113] text-white text-sm font-semibold hover:bg-[#D4AF37] hover:text-black transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {submitting
