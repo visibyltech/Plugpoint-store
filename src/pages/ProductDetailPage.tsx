@@ -42,7 +42,7 @@ export function ProductDetailPage() {
 
   const handleBuyNow = () => {
     addItem(product, quantity);
-    navigate('/checkout');
+    navigate('/checkout?mode=buy_now');
   };
 
   const handleCredably = () => {
