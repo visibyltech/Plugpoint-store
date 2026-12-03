@@ -19,10 +19,12 @@ import {
   BUSINESS_INFO,
   DeliveryMethod,
   InstallmentFrequency,
+  BankName,
   formatNaira,
 } from '../types/store';
 import { AuthGateCard } from '../components/AuthGateCard';
 import { ReceiptUploadForm } from '../components/ReceiptUploadForm';
+import { BankAccountsDisplay } from '../components/BankAccountsDisplay';
 import { ProductImage } from '../components/ProductImage';
 import { OperationType, handleFirestoreError } from '../lib/firestoreError';
 
@@ -57,6 +59,7 @@ export function CheckoutPage() {
   const [city, setCity] = useState(profile?.city || 'Ikeja');
   const [stateName, setStateName] = useState(profile?.state || 'Lagos');
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('lagos_dispatch');
+  const [selectedBank, setSelectedBank] = useState<BankName>('Moniepoint MFB');
 
   // Save to Buy configurator state
   const paramProductId = searchParams.get('productId');
@@ -190,7 +193,7 @@ export function CheckoutPage() {
   // --- Handler 1: Buy Now, Pay Now (Bank Transfer) ---
   const handleCreateBuyNowOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !isEmailVerified) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to submit a real order.'); return; }
     setFormError(null);
     const err = validateDeliveryFields();
     if (err) {
@@ -237,7 +240,7 @@ export function CheckoutPage() {
         paymentStatus: 'awaiting_verification',
         orderStatus: 'pending',
         deliveryStatus: 'awaiting_payment',
-        selectedBank: 'Moniepoint MFB',
+        selectedBank,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -254,7 +257,7 @@ export function CheckoutPage() {
   // --- Handler 2: Save to Buy (Pay Small Small) ---
   const handleCreateSaveToBuyPlan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !selectedSaveProduct) return;
+    if (!user || !isEmailVerified || !selectedSaveProduct) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to create a real Save to Buy plan.'); return; }
     setFormError(null);
     const err = validateDeliveryFields();
     if (err) {
@@ -472,7 +475,7 @@ export function CheckoutPage() {
     }
   };
 
-  if (!user || !isEmailVerified) {
+  if (false) {
     return (
       <div className="bg-[#FAFAFA] min-h-screen py-14 px-4">
         <div className="max-w-3xl mx-auto space-y-6 text-center mb-8">
@@ -501,6 +504,10 @@ export function CheckoutPage() {
           <Link to="/account" className="text-xs font-semibold text-[#111113] underline underline-offset-4">
             View My Orders &amp; Save to Buy Plans
           </Link>
+        </div>
+
+        <div className="rounded-xl border border-[#D4AF37]/40 bg-[#FFF9E8] px-4 py-3 text-xs text-zinc-700">
+          <strong className="text-[#80600F]">Preview access:</strong> You can explore checkout, choose a payment option, view both business bank accounts and enter delivery details without signing in. To create a real order, upload a receipt or start a live Credably application, a verified customer account is still required so the transaction can be securely attached to its owner.
         </div>
 
         {credablyVerifyResult && (
@@ -708,6 +715,16 @@ export function CheckoutPage() {
                 </button>
               </div>
 
+              {(mode === 'buy_now' || mode === 'save_to_buy') && (
+                <div className="rounded-2xl border border-[#D4AF37]/40 bg-[#FFFDF6] p-4 sm:p-5 space-y-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7414]">Bank transfer details</p>
+                    <p className="text-xs text-zinc-600 mt-1">Choose either official Plugpoints account. These details are used for full payment and Save to Buy deposits.</p>
+                  </div>
+                  <BankAccountsDisplay selectedBank={selectedBank} onSelectBank={setSelectedBank} />
+                </div>
+              )}
+
               {/* Delivery & Contact Form */}
               <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-5">
                 <h2 className="font-display text-lg font-bold text-[#111113]">
@@ -803,13 +820,14 @@ export function CheckoutPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-zinc-700 mb-1">State</label>
-                      <input
-                        type="text"
+                      <select
                         required
                         value={stateName}
                         onChange={(e) => setStateName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-sm focus:outline-none focus:border-[#D4AF37]"
-                      />
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        {['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'].map((state) => <option key={state} value={state}>{state}</option>)}
+                      </select>
                     </div>
                   </div>
                 )}
