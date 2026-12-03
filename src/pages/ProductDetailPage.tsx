@@ -180,7 +180,7 @@ export function ProductDetailPage() {
                     className="px-4 py-3 rounded-lg border border-zinc-300 text-[#111113] text-xs font-semibold hover:border-[#D4AF37] hover:bg-zinc-50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
                   >
                     <CreditCard className="w-4 h-4 text-[#9A7414]" />
-                    Pay Later with Credably BNPL
+                    Buy Now, Pay Later
                   </button>
                 )}
               </div>
