@@ -535,8 +535,8 @@ export function AdminPage() {
             <h1 className="font-display text-2xl font-bold">Store Administration Dashboard</h1>
             <p className="text-xs text-zinc-400">
               Signed in as {user.email} · Cloudinary:{' '}
-              {integrations?.cloudinaryConfigured ? 'Connected' : 'Preview Storage'} · Credably:{' '}
-              {integrations?.credablyConfigured ? 'Connected' : 'Awaiting API Keys'}
+              {integrations?.cloudinaryConfigured ? 'Connected' : 'Not configured'} · Financing: {' '}
+              {integrations?.credablyConfigured ? 'Connected' : 'Not configured'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -578,7 +578,7 @@ export function AdminPage() {
             { id: 'products' as AdminTab, label: 'Products & Inventory', icon: Package },
             { id: 'orders' as AdminTab, label: 'Orders & Delivery', icon: Package },
             { id: 'save_to_buy' as AdminTab, label: 'Save to Buy Plans', icon: Wallet },
-            { id: 'credably' as AdminTab, label: 'Credably & Webhooks', icon: CreditCard },
+            { id: 'credably' as AdminTab, label: 'BNPL Applications', icon: CreditCard },
             { id: 'customers' as AdminTab, label: 'Customers & Staff', icon: Users },
           ].map((t) => {
             const Icon = t.icon;
@@ -1286,7 +1286,7 @@ export function AdminPage() {
             <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-base font-bold text-[#111113]">
-                  Verified Credably Webhook Events
+                  Verified Financing Events
                 </h2>
                 <button
                   type="button"
@@ -1338,10 +1338,10 @@ export function AdminPage() {
 
             <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
               <h2 className="font-display text-base font-bold text-[#111113]">
-                Credably Transactions ({credablyTxs.length})
+                BNPL Applications ({credablyTxs.length})
               </h2>
               {credablyTxs.length === 0 ? (
-                <p className="text-xs text-zinc-500">No Credably BNPL transactions recorded yet.</p>
+                <p className="text-xs text-zinc-500">No Buy Now, Pay Later applications recorded yet.</p>
               ) : (
                 <div className="space-y-2">
                   {credablyTxs.map((tx) => (
@@ -1364,7 +1364,7 @@ export function AdminPage() {
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-[#9A7414] font-semibold"
                         >
-                          Credably URL <ExternalLink className="w-3 h-3" />
+                          Financing Provider URL <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
                     </div>
