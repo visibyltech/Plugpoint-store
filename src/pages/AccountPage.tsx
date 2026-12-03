@@ -167,7 +167,7 @@ export function AccountPage() {
     setCredablyCheckMsg(
       data.status
         ? `Application status: ${data.status}`
-        : data.message || data.error || 'Could not retrieve Credably status.'
+        : data.message || data.error || 'Could not retrieve your application status.'
     );
   };
 
@@ -670,7 +670,7 @@ export function AccountPage() {
           </div>
         )}
 
-        {/* TAB 4: CREDABLY BNPL */}
+        {/* TAB 4: BUY NOW, PAY LATER */}
         {activeTab === 'credably' && (
           <div className="space-y-4">
             {credablyCheckMsg && (
