@@ -167,7 +167,7 @@ export function AccountPage() {
     setCredablyCheckMsg(
       data.status
         ? `Application status: ${data.status}`
-        : data.message || data.error || 'Could not retrieve your application status.'
+        : 'Could not retrieve your application status right now.'
     );
   };
 
@@ -708,7 +708,7 @@ export function AccountPage() {
                     </div>
                     <div className="text-xs text-zinc-600">
                       Status: <strong className="capitalize">{tx.status}</strong>
-                      {tx.statusMessage && ` — ${tx.statusMessage}`}
+                      {tx.statusMessage && ` — ${tx.statusMessage.replace(/credably/gi, 'financing provider')}`}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
