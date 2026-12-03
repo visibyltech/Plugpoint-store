@@ -147,7 +147,7 @@ export function CheckoutPage() {
       const data = (await resp.json()) as { status?: string; message?: string };
       setCredablyVerifyResult(
         data.status
-          ? `Credably verification status for ${credablyCallbackRef}: ${data.status}`
+          ? `Financing status for your application: ${data.status}`
           : data.message || 'Checked Credably transaction status.'
       );
     });
@@ -192,7 +192,7 @@ export function CheckoutPage() {
   // --- Handler 1: Buy Now, Pay Now (Bank Transfer) ---
   const handleCreateBuyNowOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !isEmailVerified) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to submit a real order.'); return; }
+    if (!user || !isEmailVerified) { setFormError('Please sign in and verify your email before placing an order.'); return; }
     setFormError(null);
     const err = validateDeliveryFields();
     if (err) {
@@ -256,7 +256,7 @@ export function CheckoutPage() {
   // --- Handler 2: Save to Buy (Pay Small Small) ---
   const handleCreateSaveToBuyPlan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !isEmailVerified || !selectedSaveProduct) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to create a real Save to Buy plan.'); return; }
+    if (!user || !isEmailVerified || !selectedSaveProduct) { setFormError('Please sign in and verify your email before creating a Save to Buy plan.'); return; }
     setFormError(null);
     const err = validateDeliveryFields();
     if (err) {
@@ -325,10 +325,10 @@ export function CheckoutPage() {
     }
   };
 
-  // --- Handler 3: Credably BNPL ---
+  // --- Handler 3: Buy Now, Pay Later ---
   const handleStartCredably = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !isEmailVerified) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to start a live Credably application.'); return; }
+    if (!user || !isEmailVerified) { setFormError('Please sign in and verify your email before applying for Buy Now, Pay Later.'); return; }
     setFormError(null);
     setCredablyError(null);
     const err = validateDeliveryFields();
@@ -337,7 +337,7 @@ export function CheckoutPage() {
       return;
     }
     if (items.length === 0) {
-      setFormError('Add items to your shopping cart first to finance with Credably BNPL.');
+      setFormError('Add items to your shopping cart first to use Buy Now, Pay Later.');
       return;
     }
 
@@ -435,7 +435,7 @@ export function CheckoutPage() {
       if (!apiResp.ok || !apiData.checkoutUrl || !apiData.credablyRef) {
         const msg =
           apiData.message ||
-          'Unable to initiate Credably BNPL checkout. Ensure Credably merchant keys are configured.';
+          'Buy Now, Pay Later is temporarily unavailable. Please choose another payment option or contact the store.';
         await updateDoc(doc(db, 'credablyTransactions', txId), {
           status: 'failed',
           statusMessage: msg.slice(0, 320),
@@ -456,7 +456,7 @@ export function CheckoutPage() {
         credablyRef: apiData.credablyRef,
         checkoutUrl: apiData.checkoutUrl,
         status: 'pending',
-        statusMessage: 'Credably session created — awaiting customer financing completion',
+        statusMessage: 'Financing application created — awaiting customer completion',
         updatedAt: serverTimestamp(),
       });
 
@@ -480,18 +480,12 @@ export function CheckoutPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="border-b border-zinc-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#9A7414]">Plugpoints Secure Checkout</p>
-            <h1 className="font-display text-3xl font-bold text-[#111113] mt-1">
-              Choose How You Want to Pay
-            </h1>
+            <h1 className="font-display text-2xl font-bold text-[#111113]">Checkout</h1>
+            <p className="mt-1 text-sm text-zinc-600">Choose your payment method and delivery details.</p>
           </div>
           <Link to="/account" className="text-xs font-semibold text-[#111113] underline underline-offset-4">
             View My Orders &amp; Save to Buy Plans
           </Link>
-        </div>
-
-        <div className="rounded-xl border border-[#D4AF37]/40 bg-[#FFF9E8] px-4 py-3 text-xs text-zinc-700">
-          <strong className="text-[#80600F]">Preview access:</strong> You can explore checkout, choose a payment option, view both business bank accounts and enter delivery details without signing in. To create a real order, upload a receipt or start a live Credably application, a verified customer account is still required so the transaction can be securely attached to its owner.
         </div>
 
         {credablyVerifyResult && (
@@ -594,25 +588,25 @@ export function CheckoutPage() {
           </div>
         )}
 
-        {/* Step 2 for Credably BNPL -> Genuine Credably Checkout Launch */}
+        {/* Step 2 for Buy Now, Pay Later -> Secure Financing Launch */}
         {!receiptSubmittedId && credablyResult && (
           <div className="bg-white border border-[#D4AF37] rounded-2xl p-8 max-w-2xl mx-auto space-y-5">
             <div className="text-xs font-semibold text-[#9A7414]">
-              Credably Financing Session Ready
+              Financing Application Ready
             </div>
             <h2 className="font-display text-2xl font-bold text-[#111113]">
-              Complete Your Application on Credably
+              Complete Your Financing Application
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
               Order <strong className="font-mono">{credablyResult.orderNumber}</strong> (Ref:{' '}
-              <strong className="font-mono">{credablyResult.credablyRef}</strong>) has been registered with Credably. Proceed to Credably’s secure assessment portal to complete verification and approval.
+              <strong className="font-mono">{credablyResult.credablyRef}</strong>) has been registered. Continue to the secure financing portal to complete verification and approval.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={credablyResult.checkoutUrl}
                 className="px-6 py-3 rounded-lg bg-[#D4AF37] text-[#0B0B0D] text-sm font-semibold hover:bg-[#E5C354] inline-flex items-center gap-2"
               >
-                Proceed to Credably Checkout
+                Continue to Financing
                 <ExternalLink className="w-4 h-4" />
               </a>
               <Link
@@ -630,7 +624,7 @@ export function CheckoutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Mode Switcher + Customer Details + Mode Form */}
             <div className="lg:col-span-8 space-y-6">
-              {/* 3 Purchase Mode Tabs (Save to Buy & Credably prioritized) */}
+              {/* Payment method selector */}
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
@@ -638,19 +632,19 @@ export function CheckoutPage() {
                     setMode('save_to_buy');
                     setFormError(null);
                   }}
-                  className={`p-2.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`min-w-0 overflow-hidden p-2 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     mode === 'save_to_buy'
                       ? 'bg-[#0B0B0D] text-white border-[#D4AF37] ring-2 ring-[#D4AF37]/30'
                       : 'bg-white text-[#111113] border-zinc-200 hover:border-zinc-400'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between gap-1 mb-1">
                     <Wallet className={`w-4 h-4 ${mode === 'save_to_buy' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
                     <span className="text-[11px] font-semibold text-[#D4AF37]">Priority</span>
                   </div>
-                  <div className="font-display text-sm font-bold">Save to Buy</div>
+                  <div className="font-display text-xs sm:text-sm font-bold leading-tight">Save to Buy</div>
                   <div className={`text-xs mt-0.5 ${mode === 'save_to_buy' ? 'text-zinc-300' : 'text-zinc-500'}`}>
-                    Pay Small Small (Daily/Weekly/Monthly)
+                    Daily · Weekly · Monthly
                   </div>
                 </button>
 
@@ -660,7 +654,7 @@ export function CheckoutPage() {
                     setMode('credably');
                     setFormError(null);
                   }}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`min-w-0 overflow-hidden p-2 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     mode === 'credably'
                       ? 'bg-[#0B0B0D] text-white border-[#D4AF37] ring-2 ring-[#D4AF37]/30'
                       : 'bg-white text-[#111113] border-zinc-200 hover:border-zinc-400'
@@ -668,11 +662,11 @@ export function CheckoutPage() {
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <CreditCard className={`w-4 h-4 ${mode === 'credably' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
-                    <span className="text-[11px] font-semibold text-[#D4AF37]">BNPL</span>
+                    <span className="text-[9px] font-semibold text-[#D4AF37]">BNPL</span>
                   </div>
                   <div className="font-display text-sm font-bold">Credably BNPL</div>
                   <div className={`text-xs mt-0.5 ${mode === 'credably' ? 'text-zinc-300' : 'text-zinc-500'}`}>
-                    Buy Now, Pay Later financing
+                    Flexible monthly payments
                   </div>
                 </button>
 
@@ -692,9 +686,9 @@ export function CheckoutPage() {
                     <Building2 className={`w-4 h-4 ${mode === 'buy_now' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
                     <span className="text-[11px] font-medium text-zinc-400">Full Payment</span>
                   </div>
-                  <div className="font-display text-sm font-bold">Buy Now, Pay Now</div>
+                  <div className="font-display text-xs sm:text-sm font-bold leading-tight">Pay Now</div>
                   <div className={`text-xs mt-0.5 ${mode === 'buy_now' ? 'text-zinc-300' : 'text-zinc-500'}`}>
-                    Instant Bank Transfer + Receipt
+                    Bank transfer
                   </div>
                 </button>
               </div>
@@ -834,12 +828,6 @@ export function CheckoutPage() {
                     </div>
                   </div>
 
-                  {!isCloudSynced && !isAdmin && (
-                    <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800">
-                      Catalog cloud sync pending: an administrator must sign in once to publish starter products to Firestore before new Save to Buy plans can link to a cloud product ID.
-                    </div>
-                  )}
-
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="sm:col-span-2">
                       <label className="block text-xs font-semibold text-zinc-700 mb-1">
@@ -976,10 +964,10 @@ export function CheckoutPage() {
                   <div className="flex items-start justify-between gap-4 border-b border-zinc-100 pb-4">
                     <div>
                       <h2 className="font-display text-lg font-bold text-[#111113]">
-                        Credably Buy Now, Pay Later (BNPL)
+                        Buy Now, Pay Later
                       </h2>
                       <p className="text-xs text-zinc-500 mt-0.5">
-                        Direct API financing powered by Credably Nigeria. Credably manages credit scoring, approval, and repayment scheduling.
+                        Choose a repayment period and complete the secure financing application.
                       </p>
                     </div>
                     <ShieldCheck className="w-5 h-5 text-[#9A7414] shrink-0" />
@@ -1010,15 +998,6 @@ export function CheckoutPage() {
                     </div>
                   </div>
 
-                  {integrations && !integrations.credablyConfigured && (
-                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
-                      <div className="font-semibold">Credably Merchant API Keys Required</div>
-                      <p>
-                        Server integration is wired to <code className="font-mono">/api/credably/initialize</code> and <code className="font-mono">/api/credably/webhook</code>, awaiting your <code className="font-mono">CREDABLY_MERCHANT_ID</code>, <code className="font-mono">CREDABLY_SECRET_KEY</code>, and <code className="font-mono">CREDABLY_WEBHOOK_SECRET</code> environment variables. Approvals are never simulated.
-                      </p>
-                    </div>
-                  )}
-
                   {credablyError && (
                     <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1039,8 +1018,8 @@ export function CheckoutPage() {
                     className="w-full py-3.5 rounded-lg bg-[#111113] text-white text-sm font-semibold hover:bg-[#D4AF37] hover:text-black transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {submitting
-                      ? 'Connecting to Credably API...'
-                      : `Apply via Credably (${formatNaira(cartOrderTotal)})`}
+                      ? 'Connecting securely...'
+                      : `Continue (${formatNaira(cartOrderTotal)})`}
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
