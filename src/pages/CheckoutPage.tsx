@@ -22,7 +22,6 @@ import {
   BankName,
   formatNaira,
 } from '../types/store';
-import { AuthGateCard } from '../components/AuthGateCard';
 import { ReceiptUploadForm } from '../components/ReceiptUploadForm';
 import { BankAccountsDisplay } from '../components/BankAccountsDisplay';
 import { ProductImage } from '../components/ProductImage';
@@ -299,6 +298,7 @@ export function CheckoutPage() {
         installmentAmount: saveInstallmentAmount,
         frequency,
         installmentsTotal,
+        selectedBank,
         installmentsPaid: 0,
         amountPaid: 0,
         pendingAmount: 0,
@@ -328,7 +328,7 @@ export function CheckoutPage() {
   // --- Handler 3: Credably BNPL ---
   const handleStartCredably = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !isEmailVerified) { setFormError('Preview mode is available without signing in. Sign in with a verified customer account to start a live Credably application.'); return; }
     setFormError(null);
     setCredablyError(null);
     const err = validateDeliveryFields();
@@ -474,22 +474,6 @@ export function CheckoutPage() {
       setSubmitting(false);
     }
   };
-
-  if (false) {
-    return (
-      <div className="bg-[#FAFAFA] min-h-screen py-14 px-4">
-        <div className="max-w-3xl mx-auto space-y-6 text-center mb-8">
-          <h1 className="font-display text-3xl font-bold text-[#111113]">
-            Sign In to Complete Your Checkout
-          </h1>
-          <p className="text-sm text-zinc-600">
-            Your orders, Save to Buy installment balances, Credably applications, and payment receipts are securely tied to your verified Plugpoints account.
-          </p>
-        </div>
-        <AuthGateCard />
-      </div>
-    );
-  }
 
   return (
     <div className="bg-[#FAFAFA] min-h-screen py-10">
@@ -647,14 +631,14 @@ export function CheckoutPage() {
             {/* Left: Mode Switcher + Customer Details + Mode Form */}
             <div className="lg:col-span-8 space-y-6">
               {/* 3 Purchase Mode Tabs (Save to Buy & Credably prioritized) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setMode('save_to_buy');
                     setFormError(null);
                   }}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`p-2.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer ${
                     mode === 'save_to_buy'
                       ? 'bg-[#0B0B0D] text-white border-[#D4AF37] ring-2 ring-[#D4AF37]/30'
                       : 'bg-white text-[#111113] border-zinc-200 hover:border-zinc-400'
