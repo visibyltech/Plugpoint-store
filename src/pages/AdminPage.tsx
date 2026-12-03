@@ -191,7 +191,7 @@ export function AdminPage() {
     const paymentChannelChart = [
       { channel: 'Buy Now', amount: buyNowRevenue },
       { channel: 'Save to Buy', amount: saveToBuyCollected },
-      { channel: 'Credably BNPL', amount: credablyRevenue },
+      { channel: 'Buy Now, Pay Later', amount: credablyRevenue },
     ];
 
     const categoryStockChart = PRODUCT_CATEGORIES.map((cat) => ({
@@ -486,12 +486,12 @@ export function AdminPage() {
         batch.update(doc(db, 'credablyTransactions', tx.id), {
           status: approved ? 'approved' : 'declined',
           webhookVerified: evt.signatureVerified,
-          statusMessage: `Synced from verified Credably webhook (${evt.status})`,
+          statusMessage: `Synced from verified financing notification (${evt.status})`,
           updatedAt: serverTimestamp(),
         });
       }
       await batch.commit();
-      showToast(`Credably webhook event ${evt.credablyRef} synced.`);
+      showToast(`Financing update ${evt.credablyRef} synced.`);
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, `orders/${evt.orderId}`);
     }
@@ -1063,7 +1063,7 @@ export function AdminPage() {
                         })
                       }
                     />
-                    Credably BNPL Eligible
+                    Buy Now, Pay Later Eligible
                   </label>
                   <label className="inline-flex items-center gap-2 cursor-pointer">
                     <input
@@ -1280,7 +1280,7 @@ export function AdminPage() {
           </div>
         )}
 
-        {/* 6. CREDABLY BNPL & WEBHOOKS */}
+        {/* 6. BUY NOW, PAY LATER APPLICATIONS */}
         {activeTab === 'credably' && (
           <div className="space-y-6">
             <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
@@ -1298,7 +1298,7 @@ export function AdminPage() {
                     if (resp.ok) {
                       const d = (await resp.json()) as { events?: CredablyWebhookEvent[] };
                       setWebhookEvents(d.events || []);
-                      showToast('Refreshed Credably webhook log.');
+                      showToast('Refreshed financing activity.');
                     }
                   }}
                   className="px-3 py-1.5 rounded-lg border border-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
@@ -1309,7 +1309,7 @@ export function AdminPage() {
               </div>
               {webhookEvents.length === 0 ? (
                 <p className="text-xs text-zinc-500">
-                  No verified webhook notifications received at <code className="font-mono">/api/credably/webhook</code> yet.
+                  No verified financing notifications have been received yet.
                 </p>
               ) : (
                 <div className="space-y-2">
