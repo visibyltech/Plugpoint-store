@@ -80,7 +80,7 @@ export function Footer() {
             </li>
             <li>
               <Link to="/checkout?mode=credably" className="hover:text-[#D4AF37] transition-colors">
-                Credably Buy Now, Pay Later
+                Buy Now, Pay Later
               </Link>
             </li>
             <li>
