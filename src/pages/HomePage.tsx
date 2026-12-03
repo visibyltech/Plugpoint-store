@@ -40,10 +40,8 @@ export function HomePage() {
   return (
     <main className="bg-[#F8F8F6] text-[#171717]">
       <section className="relative isolate overflow-hidden bg-[#101012] text-white">
-        <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_80%_40%,rgba(212,175,55,0.18),transparent_42%),linear-gradient(115deg,#101012_0%,#171719_62%,#24221a_100%)]" />
-        {currentSlide && <div className="absolute inset-y-0 right-0 -z-10 w-[54%] opacity-25 sm:w-[48%] sm:opacity-40"><img src={currentSlide.imageUrl} alt="" className="h-full w-full object-cover object-center blur-[1px]" /><div className="absolute inset-0 bg-gradient-to-r from-[#101012] via-[#101012]/60 to-[#101012]/15" /></div>}
-
-        <div className="relative mx-auto grid min-h-[310px] max-w-7xl grid-cols-1 items-center px-5 py-7 sm:min-h-[370px] sm:grid-cols-[1.05fr_0.95fr] sm:gap-8 sm:px-8 sm:py-9 lg:px-10">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_45%,rgba(212,175,55,0.14),transparent_38%),linear-gradient(115deg,#101012_0%,#171719_62%,#24221a_100%)]" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-5 px-5 py-7 sm:min-h-[370px] sm:grid-cols-[1.05fr_0.95fr] sm:gap-8 sm:px-8 sm:py-9 lg:px-10">
           <div className="relative z-10 max-w-xl">
             <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.22em] text-[#E7C85F] sm:text-[11px]">Plugpoints &amp; Accessories Ltd · Ikeja, Lagos</p>
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-300 sm:text-xs">Electronics · Home appliances · Flexible payments</p>
@@ -58,19 +56,22 @@ export function HomePage() {
               <Link to="/save-to-buy" className="inline-flex h-10 items-center rounded-lg border border-white/25 bg-white/5 px-3.5 text-xs font-semibold text-white transition hover:bg-white/10 sm:h-11 sm:px-4 sm:text-sm">Save to Buy</Link>
             </div>
           </div>
-
-          <div className="pointer-events-none absolute right-4 top-1/2 z-0 h-[174px] w-[36%] -translate-y-1/2 sm:pointer-events-auto sm:relative sm:right-auto sm:top-auto sm:z-auto sm:h-[270px] sm:w-full sm:translate-y-0">
+          <div className="relative z-0 flex min-h-[175px] w-full flex-col items-center justify-center sm:min-h-[270px]">
             {currentSlide && (
-              <Link to={`/product/${currentSlide.slug}`} key={currentSlide.id} className="pointer-events-auto relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-2 shadow-2xl shadow-black/30 sm:p-5">
-                <img src={currentSlide.imageUrl} alt={currentSlide.name} className="h-full w-full object-contain" />
-                <span className="absolute bottom-2 left-2 right-2 rounded-md bg-black/75 px-2 py-1 text-center text-[8px] font-semibold text-white backdrop-blur sm:bottom-3 sm:text-[10px]">Explore featured products <ArrowRight className="ml-1 inline h-3 w-3" /></span>
+              <Link to={`/product/${currentSlide.slug}`} key={currentSlide.id} aria-label={`View ${currentSlide.name}`} className="flex h-[175px] w-full items-center justify-center sm:h-[270px]">
+                <img src={currentSlide.imageUrl} alt={currentSlide.name} className="h-full w-full object-contain object-center" />
               </Link>
             )}
-            {heroSlides.length > 1 && <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 sm:-bottom-7">{heroSlides.map((slide, index) => <button key={slide.id} type="button" onClick={() => setActiveSlide(index)} aria-label={`Show product ${index + 1}`} className={`h-1.5 rounded-full transition-all ${index === activeSlide ? 'w-6 bg-[#E7C85F]' : 'w-1.5 bg-white/40'}`} />)}</div>}
+            {heroSlides.length > 1 && (
+              <div className="mt-2 flex items-center justify-center gap-2" aria-label="Featured product slideshow">
+                {heroSlides.map((slide, index) => (
+                  <button key={slide.id} type="button" onClick={() => setActiveSlide(index)} aria-label={`Show featured product ${index + 1}`} aria-current={index === activeSlide ? 'true' : undefined} className={`h-1.5 rounded-full transition-all ${index === activeSlide ? 'w-6 bg-[#E7C85F]' : 'w-1.5 bg-white/40 hover:bg-white/70'}`} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
-
       <section className="border-b border-zinc-200 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-3 gap-2 px-4 py-3.5 sm:gap-6 sm:px-8 sm:py-4">
           <div className="flex items-center gap-2 sm:gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-[#A27A17]" /><p className="text-[9px] font-bold sm:text-xs">Quality products</p></div>
