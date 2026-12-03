@@ -11,7 +11,7 @@ interface AuthGateCardProps {
 
 export function AuthGateCard({
   title = 'Sign In to Plugpoints',
-  subtitle = 'Access your orders, Save to Buy installment plans, and Credably BNPL applications.',
+  subtitle = 'Access your orders, payment receipts, and Save to Buy installment plans.',
   allowRegistration = true,
 }: AuthGateCardProps) {
   const {
@@ -137,12 +137,12 @@ export function AuthGateCard({
         <div className="relative py-7">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#E4C35B] font-bold">Welcome to Plugpoints</p>
           <h3 className="font-display text-3xl sm:text-4xl font-bold leading-tight mt-3">Your next home upgrade starts here.</h3>
-          <p className="text-sm leading-relaxed text-zinc-300 mt-3 max-w-sm">Discover quality electronics and appliances, then choose to pay in full, save gradually, or apply through Credably.</p>
+          <p className="text-sm leading-relaxed text-zinc-300 mt-3 max-w-sm">Discover quality electronics and appliances, then choose to pay in full, save gradually, or choose Buy Now, Pay Later.</p>
         </div>
         <div className="relative flex flex-wrap gap-2 text-[10px] font-semibold">
           <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">Pay Now</span>
           <span className="rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-1.5 text-[#F2D77A]">Save to Buy</span>
-          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">Credably BNPL</span>
+          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">Buy Now, Pay Later</span>
         </div>
       </div>
       <div className="p-6 sm:p-9 space-y-6">
