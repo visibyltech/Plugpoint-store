@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, MapPin, Phone, Search, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, MapPin, Phone, Search, ShieldCheck, Truck } from 'lucide-react';
 import { BUSINESS_INFO, PRODUCT_CATEGORIES, formatNaira } from '../types/store';
 import { useCatalog } from '../context/CatalogContext';
 import { ProductCard } from '../components/ProductCard';
