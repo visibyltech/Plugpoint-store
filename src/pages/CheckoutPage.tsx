@@ -476,8 +476,8 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="bg-[#FAFAFA] min-h-screen py-5 sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
         <div className="border-b border-zinc-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold text-[#111113]">Checkout</h1>
@@ -676,7 +676,7 @@ export function CheckoutPage() {
                     setMode('buy_now');
                     setFormError(null);
                   }}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`min-w-0 overflow-hidden p-2 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     mode === 'buy_now'
                       ? 'bg-[#0B0B0D] text-white border-[#D4AF37] ring-2 ring-[#D4AF37]/30'
                       : 'bg-white text-[#111113] border-zinc-200 hover:border-zinc-400'
