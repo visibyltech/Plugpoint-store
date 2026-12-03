@@ -640,7 +640,7 @@ export function CheckoutPage() {
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <Wallet className={`w-4 h-4 ${mode === 'save_to_buy' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
-                    <span className="text-[11px] font-semibold text-[#D4AF37]">Priority</span>
+                    
                   </div>
                   <div className="font-display text-xs sm:text-sm font-bold leading-tight">Save to Buy</div>
                   <div className={`text-[10px] leading-tight mt-1 ${mode === 'save_to_buy' ? 'text-zinc-300' : 'text-zinc-500'}`}>
@@ -662,10 +662,10 @@ export function CheckoutPage() {
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <CreditCard className={`w-4 h-4 ${mode === 'credably' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
-                    <span className="text-[9px] font-semibold text-[#D4AF37]">BNPL</span>
+                    
                   </div>
                   <div className="font-display text-xs sm:text-sm font-bold leading-tight">Buy Now, Pay Later</div>
-                  <div className={`text-xs mt-0.5 ${mode === 'credably' ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] leading-tight mt-1 ${mode === 'credably' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                     Flexible monthly payments
                   </div>
                 </button>
@@ -684,10 +684,10 @@ export function CheckoutPage() {
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <Building2 className={`w-4 h-4 ${mode === 'buy_now' ? 'text-[#D4AF37]' : 'text-[#9A7414]'}`} />
-                    <span className="text-[11px] font-medium text-zinc-400">Full Payment</span>
+                    
                   </div>
                   <div className="font-display text-xs sm:text-sm font-bold leading-tight">Pay Now</div>
-                  <div className={`text-xs mt-0.5 ${mode === 'buy_now' ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                  <div className={`text-[10px] leading-tight mt-1 ${mode === 'buy_now' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                     Bank transfer
                   </div>
                 </button>
