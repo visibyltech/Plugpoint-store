@@ -126,7 +126,26 @@ export function AuthGateCard({
   };
 
   return (
-    <div className="max-w-md w-full mx-auto bg-white border border-zinc-200 rounded-2xl p-8 space-y-6 shadow-sm">
+    <div className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-zinc-900/10">
+      <div className="relative overflow-hidden bg-[#0B0B0D] p-7 sm:p-9 text-white flex flex-col justify-between min-h-[250px]">
+        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-[#D4AF37]/25" />
+        <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full border border-[#D4AF37]/20" />
+        <div className="relative flex items-center gap-3">
+          <img src={BUSINESS_INFO.logoUrl} alt={BUSINESS_INFO.name} className="h-12 w-12 rounded-full border border-[#D4AF37] object-cover" />
+          <div><div className="font-display text-lg font-bold">Plugpoints</div><div className="text-[10px] uppercase tracking-[0.18em] text-[#E4C35B]">Shop smart. Pay your way.</div></div>
+        </div>
+        <div className="relative py-7">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#E4C35B] font-bold">Welcome to Plugpoints</p>
+          <h3 className="font-display text-3xl sm:text-4xl font-bold leading-tight mt-3">Your next home upgrade starts here.</h3>
+          <p className="text-sm leading-relaxed text-zinc-300 mt-3 max-w-sm">Discover quality electronics and appliances, then choose to pay in full, save gradually, or apply through Credably.</p>
+        </div>
+        <div className="relative flex flex-wrap gap-2 text-[10px] font-semibold">
+          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">Pay Now</span>
+          <span className="rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-1.5 text-[#F2D77A]">Save to Buy</span>
+          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">Credably BNPL</span>
+        </div>
+      </div>
+      <div className="p-6 sm:p-9 space-y-6">
       <div className="flex items-center gap-3">
         <img
           src={BUSINESS_INFO.logoUrl}
@@ -276,6 +295,7 @@ export function AuthGateCard({
             : 'Sign In with Email'}
         </button>
       </form>
+      </div>
     </div>
   );
 }
