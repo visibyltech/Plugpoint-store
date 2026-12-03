@@ -120,7 +120,7 @@ export function AccountPage() {
       <div className="bg-[#FAFAFA] min-h-screen py-14 px-4">
         <AuthGateCard
           title="Customer Account Portal"
-          subtitle="Sign in or register to manage Save to Buy plans, orders, receipts, and Credably BNPL."
+          subtitle="Sign in or register to manage your orders, receipts, and Save to Buy plans."
         />
       </div>
     );
@@ -158,7 +158,7 @@ export function AccountPage() {
   };
 
   const handleVerifyCredably = async (reference: string) => {
-    setCredablyCheckMsg('Checking live status with Credably...');
+    setCredablyCheckMsg('Checking your financing application status...');
     const token = await getIdToken();
     const resp = await fetch(`/api/credably/verify/${encodeURIComponent(reference)}`, {
       headers: { Authorization: `Bearer ${token || ''}` },
@@ -166,7 +166,7 @@ export function AccountPage() {
     const data = (await resp.json()) as { status?: string; message?: string; error?: string };
     setCredablyCheckMsg(
       data.status
-        ? `Credably Ref ${reference} status: ${data.status}`
+        ? `Application status: ${data.status}`
         : data.message || data.error || 'Could not retrieve Credably status.'
     );
   };
@@ -238,7 +238,7 @@ export function AccountPage() {
             { id: 'save_to_buy' as AccountTab, label: 'Save to Buy Plans', icon: Wallet },
             { id: 'orders' as AccountTab, label: 'Orders & Tracking', icon: Package },
             { id: 'receipts' as AccountTab, label: 'Receipts & Transfers', icon: Receipt },
-            { id: 'credably' as AccountTab, label: 'Credably BNPL', icon: CreditCard },
+            { id: 'credably' as AccountTab, label: 'Buy Now, Pay Later', icon: CreditCard },
             { id: 'profile' as AccountTab, label: 'Profile & Address', icon: UserIcon },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -518,7 +518,7 @@ export function AccountPage() {
                         <span className="mx-2">·</span>
                         <span>{formatTimestamp(order.createdAt)}</span>
                         <span className="mx-2">·</span>
-                        <span>{order.paymentMethod === 'credably' ? 'Credably BNPL' : 'Bank Transfer'}</span>
+                        <span>{order.paymentMethod === 'credably' ? 'Buy Now, Pay Later' : 'Bank Transfer'}</span>
                       </div>
                       <div className="text-xs text-zinc-600 mt-1">
                         Payment: <strong className="capitalize">{order.paymentStatus.replace(/_/g, ' ')}</strong>
@@ -681,10 +681,10 @@ export function AccountPage() {
             {credablyTxs.length === 0 ? (
               <div className="bg-white border border-zinc-200 rounded-xl p-10 text-center space-y-3">
                 <h2 className="font-display text-lg font-bold text-[#111113]">
-                  No Credably BNPL Applications Yet
+                  No Buy Now, Pay Later Applications Yet
                 </h2>
                 <p className="text-sm text-zinc-600">
-                  Add any appliance to your cart and select Credably BNPL at checkout to split payments over 3–12 months.
+                  Add an appliance to your cart and choose Buy Now, Pay Later at checkout to view available repayment options.
                 </p>
               </div>
             ) : (
@@ -727,7 +727,7 @@ export function AccountPage() {
                         href={tx.checkoutUrl}
                         className="px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0B0B0D] text-xs font-semibold inline-flex items-center gap-1.5"
                       >
-                        Resume Credably
+                        Resume Application
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
