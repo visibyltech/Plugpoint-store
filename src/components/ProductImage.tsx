@@ -11,19 +11,13 @@ interface ProductImageProps {
 
 function getCategoryIcon(category?: ProductCategory) {
   switch (category) {
-    case 'Televisions':
-      return Tv;
-    case 'Refrigerators':
-      return Refrigerator;
+    case 'Televisions': return Tv;
+    case 'Refrigerators': return Refrigerator;
     case 'Fans':
-    case 'Air Conditioners':
-      return Fan;
-    case 'Stabilizers':
-      return Zap;
-    case 'Electronics & Accessories':
-      return Speaker;
-    default:
-      return Cpu;
+    case 'Air Conditioners': return Fan;
+    case 'Stabilizers': return Zap;
+    case 'Electronics & Accessories': return Speaker;
+    default: return Cpu;
   }
 }
 
@@ -33,13 +27,11 @@ export function ProductImage({ src, alt, category, className = '' }: ProductImag
 
   if (!src || failed) {
     return (
-      <div
-        className={`w-full h-full bg-gradient-to-br from-[#141417] via-[#1C1C21] to-[#101012] flex flex-col items-center justify-center p-6 text-center ${className}`}
-      >
-        <div className="w-12 h-12 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 flex items-center justify-center mb-3">
-          <Icon className="w-6 h-6 text-[#D4AF37]" />
+      <div className={`flex h-full w-full items-center justify-center bg-zinc-50 ${className}`}>
+        <div className="flex flex-col items-center gap-2 text-zinc-300">
+          <Icon className="h-10 w-10" strokeWidth={1.25} />
+          <span className="max-w-[150px] text-center text-[10px] font-medium text-zinc-400">{alt}</span>
         </div>
-        <span className="text-xs font-medium text-zinc-300 line-clamp-2 max-w-[180px]">{alt}</span>
       </div>
     );
   }
@@ -48,9 +40,10 @@ export function ProductImage({ src, alt, category, className = '' }: ProductImag
     <img
       src={src}
       alt={alt}
+      loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`w-full h-full object-cover ${className}`}
+      className={`h-full w-full object-contain ${className}`}
     />
   );
 }
