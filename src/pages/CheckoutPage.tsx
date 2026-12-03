@@ -148,7 +148,7 @@ export function CheckoutPage() {
       setCredablyVerifyResult(
         data.status
           ? `Financing status for your application: ${data.status}`
-          : data.message || 'Your financing application status has been checked.'
+          : 'Your financing application status has been checked.'
       );
     });
   }, [credablyCallbackRef, credablyCallbackOrderId, user, getIdToken]);
