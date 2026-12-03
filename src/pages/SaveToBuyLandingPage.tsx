@@ -74,7 +74,7 @@ export function SaveToBuyLandingPage() {
           <div className="lg:col-span-5 bg-[#151519] border border-zinc-800 rounded-xl p-6 space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#D4AF37]">
               <Calculator className="w-4 h-4" />
-              Live Installment Preview
+              Installment Calculator
             </div>
 
             {activeProduct && (
